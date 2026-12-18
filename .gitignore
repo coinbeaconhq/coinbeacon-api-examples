@@ -1,0 +1,8 @@
+# Keys live in your environment, never in the repository.
+.env
+.env.*
+
+__pycache__/
+*.pyc
+.venv/
+node_modules/
