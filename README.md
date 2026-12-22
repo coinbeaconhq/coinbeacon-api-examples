@@ -3,8 +3,9 @@
 Short Python and Node.js programs for the [CoinBeacon API](https://coinbeacon.io/docs/api): crypto funding rates,
 liquidations, open interest, screeners, chart patterns and candles, as JSON.
 
-Each program makes one request and prints a readable answer. They are small on purpose, so you can copy one into
-your own code and change it.
+Each program in `python` and `node` makes one request and prints a readable answer. They are small on purpose, so you
+can copy one into your own code and change it. The three in `guides` are [longer](#longer-programs): they save the data
+as CSV files and draw a chart.
 
 ## Before you start
 
@@ -56,6 +57,27 @@ node funding-rates.mjs BTC
 All of them share one small helper, `coinbeacon.py` or `coinbeacon.mjs`: it sends your key in the `X-API-Key`
 header and turns an error into one readable line. After each call it prints the credits you have left today, which
 the API sends with every answer.
+
+## Longer programs
+
+Three Python programs that make two to seven requests each. They need Python 3.10 or newer, with requests, pandas and
+matplotlib.
+
+```bash
+cd guides
+pip install -r requirements.txt
+python liquidations.py
+```
+
+| What it saves | Program | Endpoints |
+| --- | --- | --- |
+| Bitcoin's liquidations of the last 24 hours on five exchanges, and seven days of totals for all coins, with a chart of longs and shorts | [liquidations.py](guides/liquidations.py) | [all exchanges](https://coinbeacon.io/docs/api/liquidations/all-exchanges), [one contract](https://coinbeacon.io/docs/api/liquidations/prints), [history](https://coinbeacon.io/docs/api/liquidations/history) |
+| The widest gaps in funding rates between eight exchanges, and 30 days of one coin's rate, with a chart | [funding_rates.py](guides/funding_rates.py) | [one coin](https://coinbeacon.io/docs/api/funding-rates/coin), [the gaps](https://coinbeacon.io/docs/api/funding-rates/spreads) |
+| Bitcoin's open interest on eight exchanges, and 30 days of it beside the price, with a chart | [open_interest.py](guides/open_interest.py) | [one coin](https://coinbeacon.io/docs/api/open-interest/coin), [its history](https://coinbeacon.io/docs/api/open-interest/coin-history) |
+
+Change `COIN` in a program for another coin.
+
+## About the endpoints
 
 Each endpoint's page lists its parameters, a real answer, every field, and what a call costs. The whole API is also
 one file, [openapi.json](https://coinbeacon.io/openapi.json) (OpenAPI 3.0), which Postman, Insomnia and code
